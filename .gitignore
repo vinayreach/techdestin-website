@@ -1,0 +1,5 @@
+.venv-tools/
+brand-source/
+*.zip
+logo-source.png
+.DS_Store

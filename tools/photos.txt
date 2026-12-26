@@ -1,0 +1,38 @@
+hero-team|1577962917302-cd874c4e31d2|Smartworks Coworking
+consult-discuss|1758691737278-3af15b37af48|Vitaly Gariev
+collab-laptop|1758691737083-0e7fdbde0f05|Vitaly Gariev
+mentor|1531539427495-97c44a449837|Mimi Thian
+exec-team|1754531976828-69e42ce4e0d9|Gatot Adri
+senior-consultant|1758728119257-d88284600a48|litoon dev
+engineer-laptop|1637589308599-3478cc55510d|Fotos
+engineer-chair|1686249959385-ee6c7dcdf0ec|Hasibullah Sahil
+leader-portrait|1778692258270-bc0e80e975c0|Kamal Dharma Teja Dasari
+dev-pair|1681569685386-b7bda397672e|phyo min
+dev-imac|1555747590-6d40108fae52|Patrick Amoy
+pro-laptop-office|1766066014773-0074bf4911de|BaljkanN4
+pro-window|1720501828093-c792c10e3f0b|Russell Barrientos
+woman-phone|1790597034817-4cc9d668ba40|Vitaly Gariev
+woman-laptop|1790597037959-1fc103a18ab3|Vitaly Gariev
+man-typing|1783538771515-78a987fcdbbf|Gorilla ROI Data Connector
+devs-office|1558698972-c50e325e6799|Patrick Amoy
+coding-dark|1623479322729-28b25c16b011|Mohammad Rahmani
+devops-monitors|1719400471588-575b23e27bd7|Abu Saeid
+woman-computer|1741707041270-e51118f9553d|EqualStock
+businessmen-notes|1785902082866-384f1df89285|blue sky
+whiteboard|1573166364524-d9dbfd8bbf83|Christina @ wocintechchat.com
+interview|1573497620053-ea5300f94f21|Christina @ wocintechchat.com
+engineers-site|1774600166834-175d06febcd4|Fiqih Alfarish
+young-team|1711385532992-9d620284a943|Võ Mạnh Đức
+open-office|1560264280-88b68371db39|Arlington Research
+office-interior|1765366417030-16d9765d920a|The Yardcoworking
+datacenter-aisle|1584169417032-d34e8d805e8b|İsmail Enes Ayhan
+server-cables|1558494949-ef010cbdcc31|Taylor Vick
+datacenter-white|1784652852605-6945598f2af3|Tony Marinescu
+healthcare|1776104501583-3c83f2adfc3d|Navy Medicine
+finance|1462206092226-f46025ffe607|Floriane Vita
+manufacturing|1716191299980-a6e8827ba10b|Homa Appliances
+logistics|1761195696590-3490ea770aa1|Trans Russia
+retail|1771033834141-023d630b3965|Zooey Li
+telecom|1782055984204-43c6cdfb99b1|Sergej
+austin|1530089711124-9ca31fb9e863|Carlos Delgado
+public-sector|1554469384-e58fac16e23a|Harry Shelton
