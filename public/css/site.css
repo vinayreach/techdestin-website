@@ -483,3 +483,47 @@ html, body { overflow-x: clip; }
 .pattern::after { opacity: .10; }
 .cta-band.pattern::after { opacity: .16; }
 .site-footer.pattern::after { opacity: .06; }
+
+/* ---------- More logo lime ---------- */
+/* Lime block behind hero photos (like the business card) */
+.hero-media::before, .page-hero-media::before { content: ""; position: absolute; z-index: -1; left: -22px; bottom: -22px; width: 62%; height: 58%; border-radius: var(--radius-lg); background: var(--lime); }
+.page-hero-media { position: relative; overflow: visible; isolation: isolate; }
+.page-hero-media img { position: relative; }
+.page-hero-media::before { left: auto; right: -22px; bottom: -22px; width: 55%; height: 55%; }
+
+/* Technology strip on lime */
+.marquee { background: var(--lime); border: 0; }
+.marquee-label { color: var(--ink); }
+.marquee li { background: rgba(255,255,255,.55); border-color: rgba(15,42,31,.12); }
+.marquee li:hover { background: var(--ink); border-color: var(--ink); color: var(--lime); }
+
+/* Lime call-to-action panel */
+.cta-band { background: var(--lime); color: var(--ink); }
+.cta-band h2 { color: var(--ink); }
+.cta-band p { color: #24392e; }
+.cta-band::before { background: radial-gradient(closest-side, rgba(255,255,255,.55), transparent 70%); }
+.cta-band .btn-primary { background: var(--ink); color: #fff; }
+.cta-band .btn-primary:hover { background: var(--ink-2); }
+.cta-band .btn-light { color: var(--ink); border-color: rgba(15,42,31,.35); }
+.cta-band .btn-light:hover { border-color: var(--ink); }
+.cta-band.pattern::after { background-image: url("/brand/pattern-dark.webp"); opacity: .08; }
+
+/* Lime section */
+.section-lime { background: var(--lime); }
+.section-lime .section-head p { color: #24392e; }
+.section-lime .models { border-color: rgba(15,42,31,.15); }
+.section-lime .model:hover { background: #f8f9e6; }
+
+/* Solid lime details */
+.tile-icon { background: var(--lime); }
+.kicker { color: var(--ink); display: inline-flex; align-items: center; gap: 10px; }
+.kicker::before { content: ""; width: 26px; height: 4px; border-radius: 4px; background: var(--lime); }
+.path-body li::before { background: var(--lime); height: 3px; }
+.crumbs li[aria-current] { color: var(--ink); font-weight: 600; }
+.site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--lime); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+.site-header.is-scrolled::after { transform: scaleX(1); }
+.faq details[open] summary { color: var(--ink); }
+.post-meta { color: var(--ink); }
+.post-meta::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--lime); vertical-align: 1px; }
+@media (max-width: 900px) { .hero-media::before { left: -10px; bottom: -10px; } .page-hero-media::before { right: -10px; bottom: -10px; } }
+.crumbs { padding: 0; }

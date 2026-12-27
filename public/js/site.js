@@ -131,7 +131,7 @@
   });
 
   // Gentle parallax on feature photos
-  document.querySelectorAll(".split-media img, .page-hero-media img").forEach(function (im) {
+  document.querySelectorAll(".split-media img").forEach(function (im) {
     gsap.fromTo(im, { yPercent: -5, scale: 1.1 }, { yPercent: 5, scale: 1.1, ease: "none", scrollTrigger: { trigger: im.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
   });
 

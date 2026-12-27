@@ -7,6 +7,9 @@ const OUT = path.resolve("public");
 const SITE = "https://www.techdestin.com";
 const YEAR = 2026;
 const pages = [];
+import crypto from "node:crypto";
+const ver = (f) => crypto.createHash("md5").update(fs.readFileSync(path.join("public", f))).digest("hex").slice(0, 8);
+const V = { css: ver("css/site.css"), js: ver("js/site.js") };
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -85,7 +88,7 @@ function layout({ url, title, description, body, image = "exec-team", schema = [
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="preload" href="/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css?v=${V.css}">
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__tdReady)document.documentElement.classList.remove("js")},2500);</script>
 ${ld}
 </head>
@@ -97,7 +100,7 @@ ${body}
 ${footer()}
 <script src="/js/gsap.min.js" defer></script>
 <script src="/js/ScrollTrigger.min.js" defer></script>
-<script src="/js/site.js" defer></script>
+<script src="/js/site.js?v=${V.js}" defer></script>
 </body>
 </html>`;
 }
@@ -168,7 +171,7 @@ ${explorer(services.slice(0, 7))}
 <a class="btn btn-dark" href="/staffing/how-we-recruit/">How we recruit ${arrow}</a></div>
 </div></section>
 
-<section class="section section-soft"><div class="container">
+<section class="section section-lime"><div class="container">
 <div class="section-head reveal"><h2>Engagement models</h2><p>Choose the arrangement that fits the work. You can change models as your needs change.</p></div>
 <div class="models reveal">${staffing.map((s) => `<a class="model" href="/staffing/${s.slug}/"><h3>${esc(s.title)}</h3><p>${esc(s.short)}</p><span class="more">Details ${arrow}</span></a>`).join("")}</div>
 </div></section>
@@ -231,7 +234,7 @@ for (const s of services) {
 <h2>What you can expect</h2><ul class="checks">${s.benefits.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
 <h2>Technologies</h2><ul class="pills">${s.tech.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
 </div>
-${asideCard(`Start with ${s.title.toLowerCase()}`, "Tell us about your goals and timeline. We will reply with next steps and suggested options.", others.map((o) => [o.title, `/services/${o.slug}/`]), "Related services")}
+${asideCard(`Get started with ${s.title}`, "Tell us about your goals and timeline. We will reply with next steps and suggested options.", others.map((o) => [o.title, `/services/${o.slug}/`]), "Related services")}
 </div></section>
 <section class="section section-dark"><div class="container"><div class="section-head reveal"><h2>How engagements work</h2><p>Every engagement follows a clear path, with regular check-ins and no surprises.</p></div>
 <div class="steps">${[["Discovery", "We discuss goals, constraints and success measures."], ["Proposal", "You receive a clear scope, team and timeline."], ["Delivery", "Work proceeds in short cycles with regular demos and reports."], ["Support", "We stay available after launch for fixes and improvements."]].map(([t, d]) => `<div class="step reveal"><h3>${t}</h3><p>${d}</p></div>`).join("")}</div></div></section>
@@ -289,7 +292,7 @@ ${ctaBand("Looking for a role that is not listed?", "We recruit across many IT s
 
 for (const r of roles) {
   page(`/roles/${r.slug}/`, {
-    title: `Hire ${r.title}`, description: `Hire ${r.title.toLowerCase()} through TechDestin. ${r.short}`, image: r.image,
+    title: `Hire ${r.title}`, description: `Hire ${r.title} through TechDestin. ${r.short}`, image: r.image,
     schema: [crumbSchema([["Roles we place", "/roles/"], [r.title]], `/roles/${r.slug}/`)],
     body: `${pageHero({ trail: [["Roles we place", "/roles/"], [r.title]], kicker: "Roles we place", title: `Hire ${r.title}`, lead: `${r.short} Available on contract, contract-to-hire and direct-hire terms.`, image: r.image, alt: r.title, actions: `<div class="btn-row"><a class="btn btn-primary" href="/contact/">Request candidates ${arrow}</a><a class="btn btn-outline" href="/careers/">I am looking for a role</a></div>` })}
 <section class="section"><div class="container detail-grid"><div class="prose">
@@ -297,7 +300,7 @@ for (const r of roles) {
 <h2>Skills we screen for</h2><ul class="pills">${r.skills.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
 <h2>How we find the right fit</h2><p>We start by understanding the work: the systems involved, the team and what success looks like. Recruiters and technical reviewers then screen candidates against those needs, so the people you meet have already shown the skills the role requires.</p>
 <ul class="checks"><li>Technical screening against your requirements</li><li>Work authorization and background checks completed</li><li>Clear notes on each shortlisted candidate</li><li>Support after the start date</li></ul>
-</div>${asideCard(`Hiring ${r.title.toLowerCase()}?`, "Send us the job description and we will be in touch with next steps.", roles.filter((o) => o !== r).map((o) => [o.title, `/roles/${o.slug}/`]), "Other roles")}</div></section>
+</div>${asideCard(`Hiring ${r.title}?`, "Send us the job description and we will be in touch with next steps.", roles.filter((o) => o !== r).map((o) => [o.title, `/roles/${o.slug}/`]), "Other roles")}</div></section>
 ${ctaBand()}`,
   });
 }
@@ -313,7 +316,7 @@ ${ctaBand()}`,
 
 for (const i of industries) {
   page(`/industries/${i.slug}/`, {
-    title: i.title, description: `IT staffing and technology services for ${i.title.toLowerCase()}. ${i.short}`, image: i.image,
+    title: i.title, description: `IT staffing and technology services for ${i.title}. ${i.short}`, image: i.image,
     schema: [crumbSchema([["Industries", "/industries/"], [i.title]], `/industries/${i.slug}/`)],
     body: `${pageHero({ trail: [["Industries", "/industries/"], [i.title]], kicker: "Industries", title: i.title, lead: i.short, image: i.image, alt: i.title })}
 <section class="section"><div class="container detail-grid"><div class="prose">
@@ -321,7 +324,7 @@ for (const i of industries) {
 <h2>Common challenges</h2><ul class="checks">${i.challenges.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
 <h2>How we help</h2><div class="offer-grid">${i.help.map((h) => `<div class="offer reveal"><h3>${esc(h)}</h3></div>`).join("")}</div>
 <h2>Related services</h2><ul class="pills">${services.slice(0, 8).map((s) => `<li><a href="/services/${s.slug}/">${esc(s.title)}</a></li>`).join("")}</ul>
-</div>${asideCard(`Working in ${i.title.toLowerCase()}?`, "Tell us about your systems and goals, and we will suggest how we can help.", industries.filter((o) => o !== i).slice(0, 6).map((o) => [o.title, `/industries/${o.slug}/`]), "Other industries")}</div></section>
+</div>${asideCard(`Working in ${i.title}?`, "Tell us about your systems and goals, and we will suggest how we can help.", industries.filter((o) => o !== i).slice(0, 6).map((o) => [o.title, `/industries/${o.slug}/`]), "Other industries")}</div></section>
 ${ctaBand()}`,
   });
 }
