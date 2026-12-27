@@ -133,14 +133,15 @@ page("/", {
   body: `
 <section class="hero"><div class="container hero-grid">
 <div class="hero-copy">
-<h1>The right IT talent. <mark>Delivered</mark> with care.</h1>
+<h1><span class="sr-only">The right IT talent. Delivered with care.</span><span aria-hidden="true">The right<br><span class="rotator"><span class="rot-item is-on">IT talent.</span><span class="rot-item">developers.</span><span class="rot-item">DevOps engineers.</span><span class="rot-item">cloud architects.</span><span class="rot-item">data engineers.</span><span class="rot-item">Oracle DBAs.</span></span><br><mark>Delivered</mark> with care.</span></h1>
 <p class="hero-lead">TechDestin matches skilled IT professionals with great companies, and delivers the software, cloud and DevOps projects that move your business forward.</p>
 <div class="btn-row"><a class="btn btn-primary" href="/contact/">Hire IT talent ${arrow}</a><a class="btn btn-outline" href="/careers/">Explore careers</a></div>
-<div class="hero-meta"><div><strong>15+ years</strong><span>combined management experience in consulting, staffing and delivery</span></div><div><strong>Cedar Park, TX</strong><span>supporting clients and consultants across the United States</span></div></div>
+<div class="hero-meta"><div><strong><span class="count" data-to="15">15</span>+ years</strong><span>combined management experience in consulting, staffing and delivery</span></div><div><strong>Cedar Park, TX</strong><span>supporting clients and consultants across the United States</span></div></div>
 </div>
-<div class="hero-media">${img("exec-team", "A team of professionals meeting around a table with laptops", { eager: true, sizes: "(max-width: 900px) 100vw, 48vw" })}
+<div class="hero-media"><img class="hero-mark" src="/brand/techdestin-mark-lime.png" alt="" width="704" height="727" aria-hidden="true">${img("exec-team", "A team of professionals meeting around a table with laptops", { eager: true, sizes: "(max-width: 900px) 100vw, 48vw" })}
 <div class="hero-note"><p>We are with you every step of the way</p><ul><li>Placement</li><li>Mentoring</li><li>Advanced-level programming</li></ul></div></div>
 </div></section>
+<section class="marquee" aria-label="Technologies our consultants work with"><p class="marquee-label">Technologies our consultants work with</p><div class="marquee-track"><ul><li>Java</li><li>.NET</li><li>Python</li><li>React</li><li>Node.js</li><li>AWS</li><li>Microsoft Azure</li><li>Google Cloud</li><li>Kubernetes</li><li>Docker</li><li>Terraform</li><li>Jenkins</li><li>Ansible</li><li>Oracle</li><li>SQL Server</li><li>Snowflake</li><li>Databricks</li><li>Power BI</li><li>Salesforce</li><li>ServiceNow</li><li>Selenium</li><li>Playwright</li></ul><ul aria-hidden="true"><li>Java</li><li>.NET</li><li>Python</li><li>React</li><li>Node.js</li><li>AWS</li><li>Microsoft Azure</li><li>Google Cloud</li><li>Kubernetes</li><li>Docker</li><li>Terraform</li><li>Jenkins</li><li>Ansible</li><li>Oracle</li><li>SQL Server</li><li>Snowflake</li><li>Databricks</li><li>Power BI</li><li>Salesforce</li><li>ServiceNow</li><li>Selenium</li><li>Playwright</li></ul></div></section>
 
 <section class="section section-soft"><div class="container">
 <div class="section-head reveal"><h2>Two ways we help</h2><p>Whether you are building a team or building your career, you work with people who understand technology and take the time to understand you.</p></div>
@@ -151,13 +152,13 @@ page("/", {
 
 <section class="section"><div class="container">
 <div class="section-head reveal"><h2>Services built around your goals</h2><p>From a single specialist to a full delivery team, we provide the skills and structure to get technology work done well.</p></div>
-<div class="tiles">${services.slice(0, 6).map((s) => tile(`/services/${s.slug}/`, s.image, s.title, s.short)).join("")}</div>
+${explorer(services.slice(0, 7))}
 <p style="margin-top:36px" class="reveal"><a class="text-link" href="/services/">View all ${services.length} services ${arrow}</a></p>
 </div></section>
 
 <section class="section section-dark pattern"><div class="container">
 <div class="section-head reveal"><h2>How we work with you</h2><p>A simple, transparent process, whether you need one engineer or a project team.</p></div>
-<div class="steps">${[["Listen", "We learn your goals, team, timeline and the skills that really matter."], ["Match", "We search, screen and present people or a team that fits the work."], ["Deliver", "Consultants start with clear expectations and a smooth onboarding."], ["Support", "We stay in touch with you and the consultant throughout the engagement."]].map(([t, d]) => `<div class="step reveal"><h3>${t}</h3><p>${d}</p></div>`).join("")}</div>
+<div class="steps steps-progress"><div class="steps-line" aria-hidden="true"><span></span></div>${[["Listen", "We learn your goals, team, timeline and the skills that really matter."], ["Match", "We search, screen and present people or a team that fits the work."], ["Deliver", "Consultants start with clear expectations and a smooth onboarding."], ["Support", "We stay in touch with you and the consultant throughout the engagement."]].map(([t, d]) => `<div class="step reveal"><h3>${t}</h3><p>${d}</p></div>`).join("")}</div>
 </div></section>
 
 <section class="section"><div class="container split">
@@ -197,6 +198,12 @@ page("/", {
 ${faqBlock(homeFaqs)}
 ${ctaBand()}`,
 });
+
+function explorer(list) {
+  const items = list.map((s, i) => `<li><a class="ex-item${i === 0 ? " is-on" : ""}" href="/services/${s.slug}/" data-i="${i}"><span class="ex-title">${esc(s.title)}</span><span class="ex-short">${esc(s.short)}</span>${arrow}</a></li>`).join("");
+  const panels = list.map((s, i) => `<div class="ex-panel${i === 0 ? " is-on" : ""}" data-i="${i}">${img(s.image, "", { sizes: "(max-width: 900px) 100vw, 55vw" })}<div class="ex-caption"><h3>${esc(s.title)}</h3><p>${esc(s.hero)}</p><ul class="pills">${s.offers.slice(0, 3).map(([t]) => `<li>${esc(t)}</li>`).join("")}</ul></div></div>`).join("");
+  return `<div class="explorer reveal"><ul class="ex-list">${items}</ul><div class="ex-panels" aria-hidden="true">${panels}</div></div>`;
+}
 
 function postCard(a) {
   return `<a class="post reveal" href="/insights/${a.slug}/">${img(a.image, "", { sizes: "(max-width: 640px) 100vw, 33vw" })}<div class="post-body"><p class="post-meta">${fmtDate(a.date)}</p><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p></div></a>`;
