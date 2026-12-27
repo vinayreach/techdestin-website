@@ -527,3 +527,20 @@ html, body { overflow-x: clip; }
 .post-meta::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--lime); vertical-align: 1px; }
 @media (max-width: 900px) { .hero-media::before { left: -10px; bottom: -10px; } .page-hero-media::before { right: -10px; bottom: -10px; } }
 .crumbs { padding: 0; }
+
+/* ---------- Mobile menu fixes ---------- */
+@media (max-width: 1020px) {
+  /* backdrop-filter creates a containing block that traps the fixed menu; use a solid header on mobile */
+  .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: #fff; }
+  body.menu-open { overflow: visible; }
+  html.menu-open { overflow: hidden; }
+  .nav { z-index: 60; height: calc(100dvh - 82px); overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .menu-panel { position: static !important; transform: none !important; }
+  .has-menu.open > .nav-link svg { transform: rotate(180deg); }
+  .menu-panel a { padding: 12px 8px; font-size: 16px; }
+  .menu-panel .menu-all { padding-top: 12px; }
+}
+@media (max-width: 640px) { .nav { height: calc(100dvh - 72px); } }
+.menu-toggle .sr-only { background: none !important; width: 1px !important; height: 1px !important; }
+.menu-toggle .sr-only::before, .menu-toggle .sr-only::after { display: none !important; }
+@media (max-width: 1020px) { .menu-panel::before { display: none; } }

@@ -13,9 +13,16 @@
   if (toggle) {
     toggle.addEventListener("click", function () {
       var open = body.classList.toggle("menu-open");
+      doc.classList.toggle("menu-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
   }
+
+  document.querySelectorAll(".nav a").forEach(function (a) {
+    a.addEventListener("click", function () { body.classList.remove("menu-open"); doc.classList.remove("menu-open"); if (toggle) toggle.setAttribute("aria-expanded", "false"); });
+  });
+  window.addEventListener("pageshow", function () { body.classList.remove("menu-open"); doc.classList.remove("menu-open"); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 1020 && body.classList.contains("menu-open")) { body.classList.remove("menu-open"); doc.classList.remove("menu-open"); } });
 
   // Submenus: click to open on touch / small screens, Escape to close
   document.querySelectorAll(".has-menu > .nav-link").forEach(function (btn) {
@@ -31,7 +38,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     document.querySelectorAll(".has-menu.open").forEach(function (o) { o.classList.remove("open"); o.firstElementChild.setAttribute("aria-expanded", "false"); o.firstElementChild.focus(); });
-    if (body.classList.contains("menu-open") && toggle) { body.classList.remove("menu-open"); toggle.setAttribute("aria-expanded", "false"); toggle.focus(); }
+    if (body.classList.contains("menu-open") && toggle) { body.classList.remove("menu-open"); doc.classList.remove("menu-open"); toggle.setAttribute("aria-expanded", "false"); toggle.focus(); }
   });
   document.addEventListener("click", function (e) {
     if (!e.target.closest(".has-menu")) document.querySelectorAll(".has-menu.open").forEach(function (o) { o.classList.remove("open"); o.firstElementChild.setAttribute("aria-expanded", "false"); });
@@ -64,6 +71,7 @@
       items.forEach(function (el) { el.classList.toggle("is-on", el.getAttribute("data-i") === i); });
       panels.forEach(function (el) { el.classList.toggle("is-on", el.getAttribute("data-i") === i); });
     };
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     items.forEach(function (el) {
       var i = el.getAttribute("data-i");
       el.addEventListener("mouseenter", function () { show(i); });
